@@ -1,0 +1,7 @@
+{
+  "contractVersion": "1",
+  "shotId": "look-right",
+  "assetId": "synthetic-erp",
+  "source": { "unit": "frame", "start": 0, "endExclusive": 30 },
+  "camera": { "yaw": 30, "pitch": 0, "roll": 0, "hfov": 90 }
+}

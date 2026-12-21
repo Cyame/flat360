@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "enum": [
+        "invalid_request",
+        "io_error",
+        "probe_failed",
+        "missing_tool"
+      ],
+      "title": "Code",
+      "type": "string"
+    },
+    "contractVersion": {
+      "const": "1",
+      "title": "Contractversion",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contractVersion",
+    "code",
+    "message"
+  ],
+  "title": "ErrorResult",
+  "type": "object"
+}

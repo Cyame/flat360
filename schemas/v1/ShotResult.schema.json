@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "FrameRange": {
+      "additionalProperties": false,
+      "properties": {
+        "endExclusive": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Endexclusive",
+          "type": "integer"
+        },
+        "start": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "unit": {
+          "const": "frame",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "endExclusive",
+        "unit"
+      ],
+      "title": "FrameRange",
+      "type": "object"
+    },
+    "TimeBase": {
+      "additionalProperties": false,
+      "properties": {
+        "denominator": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Denominator",
+          "type": "integer"
+        },
+        "numerator": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Numerator",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "title": "TimeBase",
+      "type": "object"
+    },
+    "TimeRange": {
+      "additionalProperties": false,
+      "properties": {
+        "endExclusive": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Endexclusive",
+          "type": "integer"
+        },
+        "start": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "timeBase": {
+          "$ref": "#/$defs/TimeBase"
+        },
+        "unit": {
+          "const": "tick",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "endExclusive",
+        "unit",
+        "timeBase"
+      ],
+      "title": "TimeRange",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": {
+      "const": "1",
+      "title": "Contractversion",
+      "type": "string"
+    },
+    "length": {
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "title": "Length",
+      "type": "integer"
+    },
+    "shotId": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Shotid",
+      "type": "string"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FrameRange"
+        },
+        {
+          "$ref": "#/$defs/TimeRange"
+        }
+      ],
+      "title": "Source"
+    }
+  },
+  "required": [
+    "contractVersion",
+    "shotId",
+    "source",
+    "length"
+  ],
+  "title": "ShotResult",
+  "type": "object"
+}
