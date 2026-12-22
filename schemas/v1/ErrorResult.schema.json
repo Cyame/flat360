@@ -7,23 +7,31 @@
         "invalid_request",
         "io_error",
         "probe_failed",
-        "missing_tool"
+        "missing_tool",
+        "invalid_usage",
+        "internal_error"
       ],
       "title": "Code",
       "type": "string"
     },
-    "contractVersion": {
+    "errorVersion": {
       "const": "1",
-      "title": "Contractversion",
+      "title": "Errorversion",
       "type": "string"
     },
     "message": {
       "title": "Message",
       "type": "string"
+    },
+    "origin": {
+      "const": "flat360",
+      "title": "Origin",
+      "type": "string"
     }
   },
   "required": [
-    "contractVersion",
+    "errorVersion",
+    "origin",
     "code",
     "message"
   ],

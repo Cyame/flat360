@@ -1,5 +1,6 @@
 """The versioned wire format for structural shot validation."""
 
+from fractions import Fraction
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -37,11 +38,21 @@ class TimeRange(Span):
     unit: Literal["tick"]
     timeBase: TimeBase
 
+    def seconds(self) -> tuple[Fraction, Fraction]:
+        """Exact source offsets from the first visible video frame after edits."""
+        base = Fraction(self.timeBase.numerator, self.timeBase.denominator)
+        return self.start * base, self.endExclusive * base
+
+    def overlap(self, start: Fraction, end: Fraction) -> Fraction:
+        """Visible duration of a display interval in the same relative seconds."""
+        left, right = self.seconds()
+        return max(Fraction(0), min(end, right) - max(start, left))
+
 
 class Pose(Model):
-    yaw: float
+    yaw: Annotated[float, Field(ge=-180, lt=180)]
     pitch: Annotated[float, Field(ge=-90, le=90)]
-    roll: float
+    roll: Annotated[float, Field(ge=-180, lt=180)]
     hfov: Annotated[float, Field(gt=0, lt=180)]
 
 
@@ -60,9 +71,20 @@ class ShotResult(Model):
     length: Positive
 
 
+ErrorCode = Literal[
+    "invalid_request",
+    "io_error",
+    "probe_failed",
+    "missing_tool",
+    "invalid_usage",
+    "internal_error",
+]
+
+
 class ErrorResult(Model):
-    contractVersion: Literal["1"]
-    code: Literal["invalid_request", "io_error", "probe_failed", "missing_tool"]
+    errorVersion: Literal["1"]
+    origin: Literal["flat360"]
+    code: ErrorCode
     message: str
 
 

@@ -4,7 +4,8 @@
 
 The Python models define [request](schemas/v1/ShotRequest.schema.json),
 [result](schemas/v1/ShotResult.schema.json) and [error](schemas/v1/ErrorResult.schema.json).
-The command `flat360 validate-shot FILE|-` accepts one UTF-8 JSON object.
+The command `flat360 validate-shot FILE|-` accepts one UTF-8 JSON object
+of at most 1 MiB (1,048,576 bytes including whitespace), from file or stdin.
 Unknown fields and unknown versions fail. Numbers crossing into JavaScript
 must be finite. Integer magnitudes must fit the safe integer range.
 
@@ -18,16 +19,45 @@ The result echoes shotId and source. Length is the difference in source units.
 | frame | Display-order frame number | [0, 1) is one frame. [0, 30) and [30, 60) share no frames. |
 | tick | Offset in a positive rational timeBase, in seconds per tick | 30 ticks at 1001/30000 last 1.001 seconds. |
 
+## Source time
+
+Frame zero and tick zero coincide at the first visible instant of the selected
+video after applying container edits once. Preserve the original mapping,
+including negative PTS. Exclude decode preroll. Offset audio by that same
+origin. Never independently zero the audio track.
+
+Select whole display frames for frame ranges. For ticks, multiply each endpoint
+by the supplied seconds per tick using exact rational arithmetic. Accept and
+echo unreduced bases. Compare and cache by reduced endpoints in seconds within
+the same source mapping. Intersect the request with each display interval,
+including partial display time at either end. Adjacent cuts may use different
+portions of the same picture. Leave output frame quantization to composition.
+See [ADR 0002](docs/adr/0002-source-time-and-cli.md) for examples and limits.
+
+## Pose
+
 The v1 camera is a single absolute rectilinear pose in degrees. Face the
 normalized front at yaw 0, look right with positive yaw and up with positive
 pitch. Positive roll rotates the picture clockwise as seen by the viewer.
-Pitch is in [-90, 90]. Horizontal field of view is strictly between 0 and 180.
+Yaw and roll are in [-180, 180). Pitch is in [-90, 90]. Horizontal field of
+view is strictly between 0 and 180.
 Validation reads no asset. Media bounds, front reference, stabilization and
 actual suitability require a separate media-aware step.
 
+## CLI
+
+Successful operations write JSON to stdout with exit 0. Help and version
+write text with exit 0. Missing commands, usage and expected failures return
+2. Unexpected internal failures return 1. Failures leave stdout empty and
+write one JSON error to stderr, for example
+`{"errorVersion":"1","origin":"flat360","code":"invalid_request","message":"Field required"}`.
+Use code for branching. See the error schema for all codes. Software version,
+shot contractVersion and errorVersion evolve separately.
+
 Doctor checks paths and version invocations only. Probe returns ffprobe streams
-and container metadata. These diagnostic outputs are separate from the shot
-contract. A 2:1 aspect ratio alone cannot establish spherical projection.
+and container metadata. Use `probe --summary FILE` for a smaller set of
+technical fields without tags. Treat all returned values as untrusted data.
+These diagnostic outputs are separate from the shot contract. A 2:1 aspect ratio alone cannot establish spherical projection.
 
 ## Requirements for later backends
 

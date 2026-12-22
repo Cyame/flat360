@@ -45,10 +45,14 @@
           "type": "number"
         },
         "roll": {
+          "exclusiveMaximum": 180,
+          "minimum": -180,
           "title": "Roll",
           "type": "number"
         },
         "yaw": {
+          "exclusiveMaximum": 180,
+          "minimum": -180,
           "title": "Yaw",
           "type": "number"
         }

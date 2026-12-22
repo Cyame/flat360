@@ -22,8 +22,14 @@ uv run flat360 probe "/path/to/clip.mov"
 The [example](examples/shot.json) turns 30° right with a 90° horizontal field of
 view. The result reports a length of **30 frames** for [0, 30). It makes no
 claim about the length or projection of the original. Use `-` to read a shot
-from stdin. Successful commands print JSON on stdout. Request and media errors
-return exit code 2 and JSON on stderr. CLI usage errors print help text.
+from stdin. Requests are limited to 1 MiB of UTF-8. Use `probe --summary FILE`
+to omit tags. Commands return JSON on stdout. Help and version print text.
+Usage and expected failures return 2, internal failures 1, with JSON on stderr.
+
+**Development v1 change.** Yaw and roll must be in [-180, 180). Errors now
+carry errorVersion and origin in place of contractVersion. Update consumers
+with the [revised schemas](schemas/v1). Ticks allow partial picture durations
+from the first visible video frame after container edits. See [ADR 0002](docs/adr/0002-source-time-and-cli.md).
 
 ```python
 from pathlib import Path
