@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Marlon Xu
+# SPDX-License-Identifier: LGPL-3.0-only
+
 """The versioned wire format for structural shot validation."""
 
 from fractions import Fraction

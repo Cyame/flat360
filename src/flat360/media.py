@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Marlon Xu
+# SPDX-License-Identifier: LGPL-3.0-only
+
 """Local file inspection. No implicit projection or stabilization assumptions."""
 
 import json
